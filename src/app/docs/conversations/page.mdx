@@ -1,0 +1,53 @@
+export const metadata = { title: "Conversations" };
+
+# Conversations
+
+## Starting a conversation
+
+YACS never asks for a phone number or your address book. There are several ways to connect:
+
+1. **Invite link / QR code.** A new conversation has an invitation code. Share the link (`https://your-host/~/<code>`) or let the other person scan the QR code. When they open it, the invitation is accepted and you're connected.
+2. **Username.** Users with a public profile can be added by username.
+3. **Nearby.** Start a chat with someone you found through [Nearby discovery](/docs/nearby/).
+
+When two people connect, an info message ("New connection") opens the conversation, and the other person is notified in real time — or by push if they are offline and have opted in.
+
+## Direct and group conversations
+
+- **Direct** conversations are between two users.
+- **Groups** have a name (up to 100 characters) and any number of members. Members can be added and removed, and messages from others show the sender's name.
+
+## Messages
+
+Messages have a `type`:
+
+| Type      | Meaning |
+| --------- | ------- |
+| `message` | Plain text, with links detected automatically |
+| `image`   | Uploaded image with a generated thumbnail |
+| `file`    | A file offered for [peer-to-peer transfer](/docs/file-sharing/) |
+| `call`    | A call record (answered, missed, declined…) |
+| `info`    | System notice, e.g. "New connection" |
+
+Messages can **reply** to another message (a snapshot of up to 500 characters of the quoted text is kept), be **edited**, and be **deleted**. Typing indicators and read receipts are sent over the realtime channel.
+
+Each message carries a delivery status:
+
+`SENDING → SENT → DELIVERED → SEEN`
+
+File transfers and calls use additional states: `ACCEPTED`, `REJECTED`, `CANCELLED`, `PROGRESS`, `COMPLETED`, `DECLINED`, `MISSED`.
+
+## How direct messages are delivered
+
+Direct-conversation traffic is wrapped in an **envelope** (`yacs.v1.Envelope`), which carries either a new message, a status change, or a deletion.
+
+1. The sender's device tries to deliver the envelope over an open **WebRTC peer connection** to each of the recipient's devices.
+2. It then asks the server to relay it (`EnvelopeSend`), listing the device IDs that already received it peer to peer.
+3. The server forwards the envelope to the remaining devices that are online and **queues** it for those that aren't.
+4. When a device reconnects it **syncs** its queue and **acknowledges** envelopes it has stored, which removes them from the server.
+
+Envelopes are limited to 64 KB. Messages are cached client-side in IndexedDB, and an **offline outbox** keeps messages you write without a connection and sends them once you're back online.
+
+## Sharing into YACS
+
+The installed PWA registers as a **share target**, so on supported platforms you can share text, links or images from other apps straight into a conversation.
