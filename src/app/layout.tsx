@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -24,6 +25,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={jakarta.variable} data-scroll-behavior="smooth">
+      <GoogleTagManager gtmId="GTM-KVMJMS4X" />
       <body className="min-h-dvh font-sans">
         <SiteHeader />
         {children}
