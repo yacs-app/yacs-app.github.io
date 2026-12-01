@@ -4,6 +4,8 @@ export const metadata = { title: "@yacs/webshare" };
 
 Resumable peer-to-peer file transfer over any reliable binary data channel.
 
+> Unlike the rest of YACS (Apache-2.0), this package is published under the **MIT License**.
+
 The package never creates a peer: the host app owns one PeerJS peer and hands connections in, so transfers share it with messaging and calls. `Sender` and `Receiver` are `EventTarget`s, so they work the same in browsers and Node.
 
 ## Usage

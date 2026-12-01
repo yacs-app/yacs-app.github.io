@@ -43,10 +43,34 @@ Direct-conversation traffic is wrapped in an **envelope** (`yacs.v1.Envelope`), 
 
 1. The sender's device tries to deliver the envelope over an open **WebRTC peer connection** to each of the recipient's devices.
 2. It then asks the server to relay it (`EnvelopeSend`), listing the device IDs that already received it peer to peer.
-3. The server forwards the envelope to the remaining devices that are online and **queues** it for those that aren't.
+3. The server forwards the envelope live to the remaining devices that are online. It **queues** the envelope only for devices that couldn't receive it.
 4. When a device reconnects it **syncs** its queue and **acknowledges** envelopes it has stored, which removes them from the server.
 
-Envelopes are limited to 64 KB. Messages are cached client-side in IndexedDB, and an **offline outbox** keeps messages you write without a connection and sends them once you're back online.
+Envelopes are limited to 64 KB. Messages are stored client-side in IndexedDB, and an **offline outbox** keeps messages you write without a connection and sends them once you're back online.
+
+## Where messages are stored
+
+**Direct conversations: on your devices, not on the server.**
+
+- Each device keeps its message history in local browser storage (IndexedDB).
+- Messages go device to device over WebRTC when a peer connection is open.
+- The server stores a message **only if a recipient device hasn't received it yet**. If every device got it peer to peer or through the live relay, nothing is written. Otherwise the envelope waits in a pending queue for just the devices that missed it.
+- A queued envelope is deleted as soon as that device has received and stored it. Removing the device or deleting the conversation also clears its queue. Deletion depends on delivery, not on whether the message has been read.
+- Messages from older versions that are still on the server are pulled down to every device once and then **deleted from the server**.
+
+As a result, the server doesn't keep a copy of your direct-message history. Clearing a device's site data removes that device's copy of the history.
+
+**What the server does store**
+
+| Data | Why |
+| ---- | --- |
+| Group conversation messages | Groups are delivered through the server and stored in MongoDB. |
+| Call records and system notices (e.g. "New connection") | Needed for ringing, call history and invitations. |
+| Uploaded images | Stored under `MEDIA_URL` when an image can't be sent peer to peer, and always for groups. |
+| Pending envelopes (direct chats) | Only for recipient devices that haven't received a message yet, deleted on delivery. |
+| Accounts, profiles, devices, conversation membership | Needed to connect people and route messages. |
+
+Files sent with [peer-to-peer file sharing](/docs/file-sharing/) are never uploaded.
 
 ## Sharing into YACS
 

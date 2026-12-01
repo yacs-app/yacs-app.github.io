@@ -30,8 +30,8 @@ const features: { icon: LucideIcon; title: string; body: string }[] = [
   },
   {
     icon: Waypoints,
-    title: "Peer-first delivery",
-    body: "Direct messages travel over a WebRTC peer connection when one is open, and fall back to a server relay and queue.",
+    title: "Messages stay on your devices",
+    body: "Direct messages aren't stored on the server. They go peer to peer over WebRTC, and are held only until an offline recipient receives them.",
   },
   {
     icon: Video,
@@ -68,7 +68,10 @@ const features: { icon: LucideIcon; title: string; body: string }[] = [
 const steps = [
   { title: "Open", body: "A guest account and device session are created on first visit — nothing to fill in." },
   { title: "Share", body: "Send your conversation link or show the QR code. Whoever opens it is connected to you." },
-  { title: "Talk", body: "Chat, call and send files. Traffic goes peer to peer when it can and through your server when it can't." },
+  {
+    title: "Talk",
+    body: "Chat, call and send files. Direct messages live on your devices; the server only relays what can't go peer to peer.",
+  },
 ];
 
 export default function Home() {
@@ -83,7 +86,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 text-center sm:px-6 sm:pt-28">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted">
             <ServerCog className="h-3.5 w-3.5 text-brand-600" aria-hidden />
-            Self-hosted · open web · one Docker image
+            Open source · Apache 2.0 · one Docker image
           </span>
           <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
             Chat with anyone,
@@ -154,6 +157,10 @@ export default function Home() {
           <div className="min-w-0">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Your server, your data</h2>
             <p className="mt-4 text-muted">
+              YACS is open source under the Apache License 2.0 — free to run, modify and redistribute, including
+              commercially.
+            </p>
+            <p className="mt-4 text-muted">
               YACS ships as a single container that serves the web app, the API, Socket.IO and the PeerJS signalling
               server on one port. Bring MongoDB and Redis, set an <code className="font-mono text-fg">APP_KEY</code>,
               and you're running.
@@ -193,7 +200,10 @@ export default function Home() {
       <footer className="border-t border-line py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-muted sm:flex-row sm:px-6">
           <span>
-            © {new Date().getFullYear()} {site.longName}
+            © {new Date().getFullYear()} {site.longName} · Released under the{" "}
+            <a href={site.licenseUrl} className="underline-offset-2 hover:text-fg hover:underline" target="_blank" rel="noreferrer">
+              Apache License 2.0
+            </a>
           </span>
           <div className="flex gap-5">
             <Link href="/docs/" className="hover:text-fg">

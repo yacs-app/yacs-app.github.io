@@ -10,7 +10,7 @@ It runs as an installable Progressive Web App on phones and desktops, and the wh
 
 - **Instant guest accounts.** The first visit creates a guest user with a generated name. Signing in with Google later keeps the same account.
 - **Invite links and QR codes** instead of contact lists.
-- **Peer-first direct messages.** Direct-conversation traffic goes over a WebRTC peer connection when one is open and is relayed and queued by the server otherwise.
+- **Direct messages aren't stored on the server.** They live on your devices and travel over a WebRTC peer connection when one is open. Otherwise the server relays them live. A message is held on the server only if a recipient device hasn't received it yet, and is deleted once that device gets it. See [where messages are stored](/docs/conversations/#where-messages-are-stored).
 - **Voice and video calls** over WebRTC, with optional TURN.
 - **Resumable peer-to-peer file transfer** via the [`@yacs/webshare`](/docs/webshare/) package.
 - **Nearby discovery** (opt-in, location-based, filterable by labels).
@@ -27,6 +27,12 @@ It runs as an installable Progressive Web App on phones and desktops, and the wh
 | Storage   | MongoDB (data), Redis (cache, presence, rate limits), local disk (media) |
 | Wire      | Protocol Buffers (`yacs.v1`) over HTTP, Socket.IO and WebRTC data channels |
 | Tooling   | Yarn 4 workspaces, Turborepo, TypeScript, Buf, Vitest                 |
+
+## License
+
+YACS is open source under the [Apache License 2.0](https://github.com/yacs-app/yacs/blob/main/LICENSE). You may use, modify and redistribute it, including commercially, as long as you keep the license and copyright notices and state significant changes. The license also includes an explicit patent grant from contributors.
+
+The [`@yacs/webshare`](/docs/webshare/) package is licensed separately under the **MIT License**.
 
 ## Where to next
 

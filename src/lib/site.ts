@@ -5,6 +5,8 @@ export const site = {
   url: "https://yacs-app.github.io",
   repo: "https://github.com/yacs-app/yacs",
   image: "ghcr.io/yacs-app/yacs",
+  license: "Apache-2.0",
+  licenseUrl: "https://github.com/yacs-app/yacs/blob/main/LICENSE",
 };
 
 export type DocLink = { title: string; href: string };
